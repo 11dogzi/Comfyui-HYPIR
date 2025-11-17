@@ -11,8 +11,8 @@ from model_downloader import get_hypir_model_path
 
 HYPIR_CONFIG = {
     "default_weight_path": "HYPIR_sd2.pth",
-    "default_base_model_path": "stable-diffusion-2-1-base",
-    "available_base_models": ["stable-diffusion-2-1-base"],
+    "default_base_model_path": "Charles-Elena/stable-diffusion-2-1",
+    "available_base_models": ["Charles-Elena/stable-diffusion-2-1"],
     "model_t": 200,
     "coeff_t": 100,
     "lora_rank": 256,
@@ -47,17 +47,17 @@ def get_base_model_path(base_model_name):
                     print(f"Found local base model: {base_model_folder}")
                     return base_model_folder
                 else:
-                    print(f"Local base model not found, will automatically download: stabilityai/{base_model_name}")
-                    return f"stabilityai/{base_model_name}"
+                    print(f"Local base model not found, will automatically download: {base_model_name}")
+                    return f"{base_model_name}"
             else:
                 # If HYPIR directory does not exist, create it and return the original path (let diffusers download)
                 os.makedirs(hypir_dir, exist_ok=True)
                 print(f"Created HYPIR directory: {hypir_dir}")
-                print(f"Will automatically download base model: stabilityai/{base_model_name}")
-                return f"stabilityai/{base_model_name}"
+                print(f"Will automatically download base model: {base_model_name}")
+                return f"{base_model_name}"
             break
         current_dir = parent
     
     # If ComfyUI directory not found, return original path
-    print(f"ComfyUI directory not found, using original path: stabilityai/{base_model_name}")
-    return f"stabilityai/{base_model_name}" 
+    print(f"ComfyUI directory not found, using original path: {base_model_name}")
+    return f"{base_model_name}" 
